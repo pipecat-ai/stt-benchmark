@@ -50,6 +50,8 @@ Benchmark results on 1000 samples from the `pipecat-ai/smart-turn-data-v3.1-trai
 | Soniox | stt-rt-v5 | 100.0% | 84.5% | 1.03% | 1.03% | 282ms | 346ms | 360ms |
 | Speechmatics | linden-1 | 99.9% | 85.4% | 0.99% | 0.84% | 345ms | 386ms | 404ms |
 | xAI | grok-voice-transcribe-2.0 | 99.8% | 90.7% | 0.83% | 0.58% | 1126ms | 1608ms | 1948ms |
+| Yoob | yoob-asr-pro-v1 | 99.9% | 93.1% | 0.41% | 0.35% | 1043ms | 1165ms | 1812ms |
+| Yoob | yoob-asr-turbo-v1 | 100.0% | 88.8% | 0.74% | 0.69% | 408ms | 568ms | 760ms |
 | Zoom | zoom-scribe-en | 100.0% | 92.2% | 0.56% | 0.48% | 305ms | 392ms | 436ms |
 | Zoom | zoom-scribe-en-pro | 99.9% | 93.4% | 0.57% | 0.43% | 391ms | 586ms | 675ms |
 | Zoom | zoom-scribe-multilingual | 99.9% | 88.9% | 0.78% | 0.71% | 375ms | 553ms | 637ms |
@@ -60,6 +62,8 @@ Small WER differences aren't meaningful on this data. Among the most accurate se
 Small latency differences aren't meaningful either. The same service measured in different sessions differed by about 10 ms in its median, so services within about 15 ms of each other can't be reliably ranked.
 
 Azure was measured against its `eastus` region from `us-west-2`, so its latency includes a cross-country round trip that a same-region deployment would not have.
+
+Yoob was measured on 11 December 2026 from a client in the same region as its service rather than from `us-west-2`, so its TTFS includes no cross-region round trip.
 
 Each service runs with its Pipecat integration's default settings, which Pipecat tunes together with each vendor. Other settings can trade accuracy for latency; these results don't explore them.
 

@@ -77,7 +77,7 @@ uv run stt-benchmark run [OPTIONS]
 ### Available Services
 
 ```
-assemblyai, aws, azure, cartesia, deepgram, elevenlabs, fal,
+aircaps, assemblyai, aws, azure, cartesia, deepgram, elevenlabs, fal,
 gladia, google, gradium, groq, mistral, nvidia, openai, rime,
 sagemaker, sarvam, smallest, soniox, speechmatics, whisper, zoom
 ```

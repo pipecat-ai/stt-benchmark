@@ -3575,6 +3575,18 @@ wheels = [
 ]
 
 [[package]]
+name = "pipecat-aircaps"
+version = "0.1.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pipecat-ai" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/4a/6c/638b79f3593d4afd5715e884e430916659d1d942213ce7f0a2bb5ccf0549/pipecat_aircaps-0.1.2.tar.gz", hash = "sha256:7fe0bcbee4f54df291dda7e42f291780d01152030b7941ffe1b6fda59a5c1fcc", size = 18222, upload-time = "2026-12-07T18:01:13.94Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a0/d8/bbafefc84b3cb25428e37edf34b2ef5ad9d4544eb9a935bd55426835c900/pipecat_aircaps-0.1.2-py3-none-any.whl", hash = "sha256:8a797acdbe28eeefd753e6dee0ac9b2e9bedb1857667fd05e306c5246af04e20", size = 12462, upload-time = "2026-12-07T18:01:12.957Z" },
+]
+
+[[package]]
 name = "pipecat-resampler"
 version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -4831,6 +4843,7 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pipecat-ai", extra = ["aws", "azure", "deepgram", "google", "groq", "mistral", "nvidia", "openai", "rime", "runner", "sagemaker", "sarvam", "speechmatics", "websocket", "whisper", "zoom-ai"] },
+    { name = "pipecat-aircaps" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "pyyaml" },
@@ -4866,6 +4879,7 @@ requires-dist = [
     { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.8.0" },
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "pipecat-ai", extras = ["assemblyai", "aws", "azure", "cartesia", "deepgram", "elevenlabs", "fal", "gladia", "google", "gradium", "groq", "meta", "mistral", "nvidia", "openai", "rime", "runner", "sagemaker", "sarvam", "smallest", "soniox", "speechmatics", "websocket", "whisper", "silero", "soundfile", "xai", "zoom-ai"], specifier = ">=1.17.0,<2" },
+    { name = "pipecat-aircaps", specifier = "==0.1.2" },
     { name = "pydantic", specifier = ">=2.0.0" },
     { name = "pydantic-settings", specifier = ">=2.0.0" },
     { name = "pyyaml", specifier = ">=6.0" },

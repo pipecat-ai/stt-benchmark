@@ -27,6 +27,7 @@ class BenchmarkConfig(BaseSettings):
     seed: int = 42
 
     # API Keys (loaded from environment)
+    aircaps_api_key: str = Field(default="", alias="AIRCAPS_API_KEY")
     anthropic_api_key: str = Field(default="", alias="ANTHROPIC_API_KEY")
     assemblyai_api_key: str = Field(default="", alias="ASSEMBLYAI_API_KEY")
     cartesia_api_key: str = Field(default="", alias="CARTESIA_API_KEY")

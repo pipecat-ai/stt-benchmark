@@ -14,6 +14,7 @@ def _utcnow() -> datetime:
 class ServiceName(StrEnum):
     """Supported STT services."""
 
+    AIRCAPS = "aircaps"
     ASSEMBLYAI = "assemblyai"
     ASSEMBLYAI_UNIVERSAL_3_5_PRO = "assemblyai_universal_3_5_pro"
     ASSEMBLYAI_UNIVERSAL_3_6_PRO = "assemblyai_universal_3_6_pro"

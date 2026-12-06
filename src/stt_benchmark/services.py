@@ -624,6 +624,16 @@ def create_zoom_scribe_en_pro() -> FrameProcessor:
     return _create_zoom("zoom-scribe-en-pro")
 
 
+def create_aircaps() -> FrameProcessor:
+    from pipecat_aircaps import AirCapsLiveSTTService
+
+    return AirCapsLiveSTTService(
+        api_key=_get_env("AIRCAPS_API_KEY"),
+        settings=AirCapsLiveSTTService.Settings(model="aircaps-live-1"),
+        end_of_turn=False,
+    )
+
+
 # =============================================================================
 # SERVICE REGISTRY
 # =============================================================================
@@ -632,6 +642,12 @@ def create_zoom_scribe_en_pro() -> FrameProcessor:
 # =============================================================================
 
 STT_SERVICES: dict[str, ServiceDefinition] = {
+    "aircaps": ServiceDefinition(
+        factory=create_aircaps,
+        vendor="AirCaps AI",
+        model_label="aircaps-live-1",
+        required_env_vars=["AIRCAPS_API_KEY"],
+    ),
     "assemblyai": ServiceDefinition(
         factory=create_assemblyai,
         vendor="AssemblyAI",

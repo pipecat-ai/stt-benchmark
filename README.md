@@ -22,11 +22,12 @@ Two services with the same median can therefore feel very different in an agent:
 
 ## Results Summary
 
-Benchmark results on 1000 samples from the `pipecat-ai/smart-turn-data-v3.1-train` dataset. Every row was measured between 23 and 26 November 2026 from one AWS instance in `us-west-2`, on the same benchmark code and Pipecat version, and scored by the same judge. Earlier results are under [History](#history).
+Benchmark results on 1000 samples from the `pipecat-ai/smart-turn-data-v3.1-train` dataset. The original 25 rows were measured between 23 and 26 November 2026 from one AWS instance in `us-west-2`, on the same benchmark code and Pipecat version, and scored by the same judge. AirCaps AI was measured separately on 7 December 2026 (UTC) from a `c7i.4xlarge` in `us-west-2a`, using the official eval harness, Pipecat 1.17.0 and the same judge, with one concurrent sample. Earlier results are under [History](#history).
 
 <!-- RESULTS_TABLE:START -->
 | Vendor | Model | Transcripts | Perfect | WER Mean | Pooled WER | TTFS Median | TTFS P95 | TTFS P99 |
 |--------|-------|-------------|---------|----------|------------|-------------|----------|----------|
+| AirCaps AI | aircaps-live-1 | 100.0% | 94.2% | 0.40% | 0.31% | 209ms | 214ms | 223ms |
 | AssemblyAI | assemblyai-stt-3-7-realtime-agent | 100.0% | 91.9% | 0.63% | 0.60% | 289ms | 412ms | 514ms |
 | AssemblyAI | universal-3-5-pro | 100.0% | 89.5% | 0.79% | 0.66% | 362ms | 547ms | 661ms |
 | AssemblyAI | universal-3-6-pro | 100.0% | 90.5% | 0.74% | 0.62% | 308ms | 399ms | 440ms |

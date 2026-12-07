@@ -455,6 +455,18 @@ def create_openai_gpt_realtime_whisper() -> FrameProcessor:
     )
 
 
+# PyAI Hear streaming WebSocket STT (pyai-hear). On VAD stop, PyAISTTService
+# sends a canonical commit and marks the returned final transcript finalized.
+def create_pyai() -> FrameProcessor:
+    from pipecat_pyai import PyAISTTService
+
+    return PyAISTTService(
+        api_key=_get_env("PYAI_API_KEY"),
+        model="pyai-hear",
+        language="en",
+    )
+
+
 # Rime transcribes one request per VAD speech segment and selects the model itself.
 def create_rime() -> FrameProcessor:
     from pipecat.services.rime.stt import RimeSTTService
@@ -793,6 +805,12 @@ STT_SERVICES: dict[str, ServiceDefinition] = {
         vendor="OpenAI",
         model_label="gpt-4o-transcribe",
         required_env_vars=["OPENAI_API_KEY"],
+    ),
+    "pyai": ServiceDefinition(
+        factory=create_pyai,
+        vendor="PyAI",
+        model_label="pyai-hear",
+        required_env_vars=["PYAI_API_KEY"],
     ),
     "rime": ServiceDefinition(
         factory=create_rime,

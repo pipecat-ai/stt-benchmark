@@ -193,7 +193,7 @@ Each sample is run by [Pipecat's eval harness](https://github.com/pipecat-ai/pip
 3. Lets the bot collect every final transcript and the service's TTFS. The bot decides the sample is done once the audio has finished and the STT service has been quiet for 2 seconds (10 seconds at most).
 4. Stores the result the bot reports back.
 
-Samples run one at a time unless you ask for more with `--concurrency`; see [Concurrency](docs/cli.md#concurrency).
+Samples run one at a time unless you ask for more with `--concurrency`; see [Concurrency](docs/cli.md#concurrency). On the cloud instance, 12 at once is checked against one at a time and is the level to measure with; see [Running From the Cloud](docs/cloud.md#concurrency).
 
 ### TTFS Measurement
 

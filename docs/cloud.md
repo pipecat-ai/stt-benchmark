@@ -53,6 +53,10 @@ scripts/cloud.sh pull
 
 `pull` replaces your local `results.db` with the instance's, after saving the local one as `results.before-pull.<timestamp>.db`.
 
+### Concurrency
+
+Use `-c 12` on the default `c7i.4xlarge`. Twelve samples at once was compared against `--concurrency 1` on this instance type and the latency did not move, so it is safe to measure with, and it takes a 1,000-sample run from hours to about 20 minutes. That check holds for this instance type only. On a smaller instance or a different type, repeat it before publishing numbers; see [Choosing a Region](#choosing-a-region) and [Concurrency](cli.md#concurrency).
+
 ### Where the results live
 
 The instance's `results.db` is the one measurements are written to. Your local copy is for regenerating the table and charts, and `pull` refreshes it.

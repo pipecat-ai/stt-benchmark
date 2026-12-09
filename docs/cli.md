@@ -117,7 +117,7 @@ uv run stt-benchmark run --services deepgram --concurrency 8
 
 Samples run one at a time by default, so nothing else on the machine affects the latency being measured. `--concurrency N` runs N at once, which makes a large run much faster.
 
-It is opt-in because load on the machine can add to latency, and how much a machine can take depends on its CPU. Before publishing numbers from a concurrent run, compare a few dozen samples at `--concurrency 1` with the level you plan to use.
+It is opt-in because load on the machine can add to latency, and how much a machine can take depends on its CPU. Before publishing numbers from a concurrent run, compare a few dozen samples at `--concurrency 1` with the level you plan to use. That has been done for 12 on the `c7i.4xlarge` that [`scripts/cloud.sh`](cloud.md#concurrency) creates, so `--concurrency 12` is the level to use there.
 
 A provider may also limit concurrent streams. A sample refused for that reason is stored with its error; rerun it at a lower concurrency with `--no-skip-existing`.
 

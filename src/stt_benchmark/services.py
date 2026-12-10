@@ -330,14 +330,13 @@ def create_google_gemini_3_5_transcribe_live() -> FrameProcessor:
     )
 
 
-# Pre-release model; to be published as "Gemini Transcribe Live 1".
 def create_google_gemini_transcribe_live_1() -> FrameProcessor:
     from pipecat.services.google.gemini_live.stt import GeminiSTTService
 
     return GeminiSTTService(
         api_key=_get_env("GOOGLE_API_KEY"),
         settings=GeminiSTTService.Settings(
-            model="models/clipper",
+            model="gemini-transcribe-live-1",
             languages=[Language.EN_US],
         ),
     )
@@ -750,7 +749,7 @@ STT_SERVICES: dict[str, ServiceDefinition] = {
     "google_gemini_transcribe_live_1": ServiceDefinition(
         factory=create_google_gemini_transcribe_live_1,
         vendor="Google",
-        model_label="models/clipper",
+        model_label="Gemini Transcribe Live 1",
         required_env_vars=["GOOGLE_API_KEY"],
     ),
     "gradium": ServiceDefinition(

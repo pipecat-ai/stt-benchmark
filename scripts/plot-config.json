@@ -1,4 +1,7 @@
 {
   "latency": ["median"],
-  "output": "assets/"
+  "output": "assets/",
+  "display_names": {
+    "Google models/clipper": "Google Gemini Transcribe Live 1"
+  }
 }

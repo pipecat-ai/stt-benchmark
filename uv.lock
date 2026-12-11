@@ -3575,6 +3575,22 @@ wheels = [
 ]
 
 [[package]]
+name = "pipecat-pyai"
+version = "0.1.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "loguru" },
+    { name = "pipecat-ai" },
+    { name = "pyai-sdk" },
+    { name = "websockets" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/71/1f/0d7ab28facc791a2e28802c94f14506188ffc106a834b5693cc337a718f6/pipecat_pyai-0.1.5.tar.gz", hash = "sha256:57b83438f546dc1b38f54ccd68f9f1682e83b04a68d0be0966dc8913a7db0ed4", size = 20929, upload-time = "2026-11-16T12:39:33.772Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/96/d6/a29e93c6c0a0667765212a97f822dbc64ade56c6f78367290a6a1b4efe4e/pipecat_pyai-0.1.5-py3-none-any.whl", hash = "sha256:f1810be17dc2608e9db4ead43dd7988299be0c988d3bf8dd28ca6da68563d6f9", size = 14219, upload-time = "2026-11-16T12:39:32.144Z" },
+]
+
+[[package]]
 name = "pipecat-resampler"
 version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3757,6 +3773,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/c5/f5/65d838092fd01c44d16037953fd4c2cc851e783de9b8f02b27ec4ffd906f/protobuf-6.33.5-cp39-abi3-manylinux2014_s390x.whl", hash = "sha256:8afa18e1d6d20af15b417e728e9f60f3aa108ee76f23c3b2c07a2c3b546d3afd", size = 339411, upload-time = "2026-01-29T21:51:27.446Z" },
     { url = "https://files.pythonhosted.org/packages/9b/53/a9443aa3ca9ba8724fdfa02dd1887c1bcd8e89556b715cfbacca6b63dbec/protobuf-6.33.5-cp39-abi3-manylinux2014_x86_64.whl", hash = "sha256:cbf16ba3350fb7b889fca858fb215967792dc125b35c7976ca4818bee3521cf0", size = 323465, upload-time = "2026-01-29T21:51:28.925Z" },
     { url = "https://files.pythonhosted.org/packages/57/bf/2086963c69bdac3d7cff1cc7ff79b8ce5ea0bec6797a017e1be338a46248/protobuf-6.33.5-py3-none-any.whl", hash = "sha256:69915a973dd0f60f31a08b8318b73eab2bd6a392c79184b3612226b0a3f8ec02", size = 170687, upload-time = "2026-01-29T21:51:32.557Z" },
+]
+
+[[package]]
+name = "pyai-sdk"
+version = "0.7.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx", extra = ["http2"] },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8d/24/5fb75f975991a847d68a7d388cde67104f079fe8d58b17ca8d0cb1a92aa4/pyai_sdk-0.7.1.tar.gz", hash = "sha256:071dda99e795c127343a073006da84d58b5a111b95f68805013181da290ac2a1", size = 50685, upload-time = "2026-12-06T23:44:38.978Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cb/9d/df0c355a8913625fc03132e209e269cda8ac0a162bdb0f4e14f99413d988/pyai_sdk-0.7.1-py3-none-any.whl", hash = "sha256:2ee75619a9f5a29556cfc738c579a47e80a7a1436b611a94cf6dcbc42443c1c6", size = 34586, upload-time = "2026-12-06T23:44:37.566Z" },
 ]
 
 [[package]]
@@ -4831,6 +4859,7 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pipecat-ai", extra = ["aws", "azure", "deepgram", "google", "groq", "mistral", "nvidia", "openai", "rime", "runner", "sagemaker", "sarvam", "speechmatics", "websocket", "whisper", "zoom-ai"] },
+    { name = "pipecat-pyai" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "pyyaml" },
@@ -4866,6 +4895,7 @@ requires-dist = [
     { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.8.0" },
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "pipecat-ai", extras = ["assemblyai", "aws", "azure", "cartesia", "deepgram", "elevenlabs", "fal", "gladia", "google", "gradium", "groq", "meta", "mistral", "nvidia", "openai", "rime", "runner", "sagemaker", "sarvam", "smallest", "soniox", "speechmatics", "websocket", "whisper", "silero", "soundfile", "xai", "zoom-ai"], specifier = ">=1.17.0,<2" },
+    { name = "pipecat-pyai", specifier = ">=0.1.5" },
     { name = "pydantic", specifier = ">=2.0.0" },
     { name = "pydantic-settings", specifier = ">=2.0.0" },
     { name = "pyyaml", specifier = ">=6.0" },

@@ -33,11 +33,11 @@ Benchmark results on 1000 samples from the `pipecat-ai/smart-turn-data-v3.1-trai
 | AWS | N/A | 100.0% | 79.9% | 1.26% | 1.32% | 736ms | 1062ms | 1392ms |
 | Azure | N/A | 100.0% | 83.0% | 1.05% | 1.03% | 945ms | 1134ms | 1650ms |
 | Cartesia | ink-2 | 99.9% | 88.1% | 0.74% | 0.72% | 264ms | 285ms | 298ms |
-| Deepgram | nova-3-general | 100.0% | 80.9% | 1.27% | 1.23% | 284ms | 350ms | 364ms |
+| Deepgram | nova-3-general | 100.0% | 83.3% | 1.10% | 1.03% | 271ms | 349ms | 372ms |
 | ElevenLabs | scribe_v2_realtime | 99.9% | 86.2% | 1.20% | 1.31% | 275ms | 292ms | 307ms |
+| Google | Gemini Transcribe Live 1 | 99.8% | 93.6% | 0.51% | 0.35% | 425ms | 506ms | 562ms |
 | Google | gemini-3.5-transcribe-live | 99.9% | 84.6% | 1.26% | 1.28% | 461ms | 533ms | 593ms |
 | Google | latest-long | 100.0% | 69.0% | 2.54% | 2.52% | 798ms | 946ms | 1246ms |
-| Google | Gemini Transcribe Live 1 | 99.8% | 93.6% | 0.51% | 0.35% | 425ms | 506ms | 562ms |
 | Gradium | default | 99.8% | 71.7% | 2.15% | 2.06% | 520ms | 532ms | 535ms |
 | Meta | muse-voice-transcribe-1.0 | 100.0% | 88.8% | 0.91% | 0.74% | 360ms | 1106ms | 1825ms |
 | Mistral | voxtral-mini-transcribe-realtime-2602 | 99.9% | 76.1% | 2.65% | 2.97% | 616ms | 783ms | 938ms |

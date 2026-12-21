@@ -3576,7 +3576,7 @@ wheels = [
 
 [[package]]
 name = "pipecat-pyai"
-version = "0.1.5"
+version = "0.1.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -3585,9 +3585,9 @@ dependencies = [
     { name = "pyai-sdk" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/71/1f/0d7ab28facc791a2e28802c94f14506188ffc106a834b5693cc337a718f6/pipecat_pyai-0.1.5.tar.gz", hash = "sha256:57b83438f546dc1b38f54ccd68f9f1682e83b04a68d0be0966dc8913a7db0ed4", size = 20929, upload-time = "2026-11-16T12:39:33.772Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/73/e72bb7733b6af48446c8ae54f89b3c44b3a81aeb0ae09f81cfb399c8d9e5/pipecat_pyai-0.1.7.tar.gz", hash = "sha256:638e185a69a0e19b7bb2b15bb8da5134510b50819584e1a0d986b9e98199e13a", size = 21890, upload-time = "2026-12-21T15:04:32.294Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/96/d6/a29e93c6c0a0667765212a97f822dbc64ade56c6f78367290a6a1b4efe4e/pipecat_pyai-0.1.5-py3-none-any.whl", hash = "sha256:f1810be17dc2608e9db4ead43dd7988299be0c988d3bf8dd28ca6da68563d6f9", size = 14219, upload-time = "2026-11-16T12:39:32.144Z" },
+    { url = "https://files.pythonhosted.org/packages/22/35/d2347d4801e8145eb5b1c33bb1a12f768cbb5e4ccf58ecc08395cc064403/pipecat_pyai-0.1.7-py3-none-any.whl", hash = "sha256:4e21524d9389b44d438e688072ca48be5164447a19760426a46e76f5ac50aa26", size = 14239, upload-time = "2026-12-21T15:04:31.08Z" },
 ]
 
 [[package]]
@@ -4895,7 +4895,7 @@ requires-dist = [
     { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.8.0" },
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "pipecat-ai", extras = ["assemblyai", "aws", "azure", "cartesia", "deepgram", "elevenlabs", "fal", "gladia", "google", "gradium", "groq", "meta", "mistral", "nvidia", "openai", "rime", "runner", "sagemaker", "sarvam", "smallest", "soniox", "speechmatics", "websocket", "whisper", "silero", "soundfile", "xai", "zoom-ai"], specifier = ">=1.17.0,<2" },
-    { name = "pipecat-pyai", specifier = ">=0.1.5" },
+    { name = "pipecat-pyai", specifier = ">=0.1.7" },
     { name = "pydantic", specifier = ">=2.0.0" },
     { name = "pydantic-settings", specifier = ">=2.0.0" },
     { name = "pyyaml", specifier = ">=6.0" },

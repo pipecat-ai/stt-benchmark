@@ -25,6 +25,7 @@ from stt_benchmark.config import reset_config
 from stt_benchmark.evals.collector import SAMPLE_KEY, STTErrorObserver
 from stt_benchmark.evals.manifest import write_suite
 from stt_benchmark.models import AudioSample, ServiceName
+from stt_benchmark.observers.metrics_collector import MetricsCollectorObserver
 from stt_benchmark.observers.transcription_collector import TranscriptionCollectorObserver
 from stt_benchmark.reporting.readme_table import (
     README_TABLE_END,
@@ -165,9 +166,12 @@ async def test_pyai_pipeline_streams_audio_commits_on_vad_and_collects_final(mon
         ]
     )
     stt = create_stt_service(ServiceName.PYAI)
+    assert stt.can_generate_metrics() is True
     transcripts = TranscriptionCollectorObserver()
+    metrics = MetricsCollectorObserver()
     errors = STTErrorObserver()
     transcripts.set_current_sample(SAMPLE_KEY)
+    metrics.set_current_sample(SAMPLE_KEY)
 
     worker = PipelineWorker(
         Pipeline([stt]),
@@ -176,7 +180,7 @@ async def test_pyai_pipeline_streams_audio_commits_on_vad_and_collects_final(mon
             audio_in_channels=1,
             enable_metrics=True,
         ),
-        observers=[transcripts, errors],
+        observers=[transcripts, metrics, errors],
     )
     runner = WorkerRunner(handle_sigint=False)
     await runner.add_workers(worker)
@@ -221,6 +225,7 @@ async def test_pyai_pipeline_streams_audio_commits_on_vad_and_collects_final(mon
     assert json.dumps({"type": "commit"}) in fake_ws.sent
     assert fake_ws.closed is True
     assert transcripts.get_transcription_for_sample(SAMPLE_KEY) == "Book a table for two."
+    assert metrics.ttfb_by_sample[SAMPLE_KEY] > 0.0
     assert errors.errors == []
 
 

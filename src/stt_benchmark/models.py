@@ -27,6 +27,7 @@ class ServiceName(StrEnum):
     # DEEPGRAM_FLUX = "deepgram_flux"
     ELEVENLABS = "elevenlabs"
     ELEVENLABS_HTTP = "elevenlabs_http"
+    ELEVENLABS_SCRIBE_V3_LIVE = "elevenlabs_scribe_v3_live"
     FAL = "fal"
     GLADIA = "gladia"
     GOOGLE = "google"

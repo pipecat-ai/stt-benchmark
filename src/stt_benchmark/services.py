@@ -258,6 +258,19 @@ def create_elevenlabs() -> FrameProcessor:
     )
 
 
+# scribe_v3_live: supersedes the scribe_v2_realtime entry above.
+def create_elevenlabs_scribe_v3_live() -> FrameProcessor:
+    from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
+
+    return ElevenLabsRealtimeSTTService(
+        api_key=_get_env("ELEVENLABS_API_KEY"),
+        settings=ElevenLabsRealtimeSTTService.Settings(
+            model="scribe_v3_live",
+            language=Language.EN,
+        ),
+    )
+
+
 def create_elevenlabs_http(aiohttp_session: "aiohttp.ClientSession") -> FrameProcessor:
     from pipecat.services.elevenlabs.stt import ElevenLabsSTTService
 
@@ -713,6 +726,13 @@ STT_SERVICES: dict[str, ServiceDefinition] = {
         factory=create_elevenlabs,
         vendor="ElevenLabs",
         model_label="scribe_v2_realtime",
+        required_env_vars=["ELEVENLABS_API_KEY"],
+        is_current=False,  # superseded by elevenlabs_scribe_v3_live
+    ),
+    "elevenlabs_scribe_v3_live": ServiceDefinition(
+        factory=create_elevenlabs_scribe_v3_live,
+        vendor="ElevenLabs",
+        model_label="scribe_v3_live",
         required_env_vars=["ELEVENLABS_API_KEY"],
     ),
     "elevenlabs_http": ServiceDefinition(

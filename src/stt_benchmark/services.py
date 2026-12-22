@@ -318,6 +318,23 @@ def create_gladia() -> FrameProcessor:
     )
 
 
+# solaria-3 on Gladia Connect: supersedes the solaria-1 entry above.
+def create_gladia_solaria_3() -> FrameProcessor:
+    from pipecat.services.gladia.config import LanguageConfig
+    from pipecat.services.gladia.stt import GladiaSTTService
+
+    return GladiaSTTService(
+        api_key=_get_env("GLADIA_API_KEY"),
+        url=os.getenv("GLADIA_URL", "https://us.api.gladia.io/v2/live"),
+        settings=GladiaSTTService.Settings(
+            model="solaria-3",
+            language_config=LanguageConfig(
+                languages=[Language.EN],
+            ),
+        ),
+    )
+
+
 def create_google() -> FrameProcessor:
     from pipecat.services.google.stt import GoogleSTTService
 
@@ -752,6 +769,13 @@ STT_SERVICES: dict[str, ServiceDefinition] = {
         factory=create_gladia,
         vendor="Gladia",
         model_label="solaria-1",
+        required_env_vars=["GLADIA_API_KEY"],
+        is_current=False,  # superseded by gladia_solaria_3
+    ),
+    "gladia_solaria_3": ServiceDefinition(
+        factory=create_gladia_solaria_3,
+        vendor="Gladia",
+        model_label="solaria-3",
         required_env_vars=["GLADIA_API_KEY"],
     ),
     "google": ServiceDefinition(

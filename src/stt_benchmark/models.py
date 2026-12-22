@@ -30,6 +30,7 @@ class ServiceName(StrEnum):
     ELEVENLABS_SCRIBE_V3_LIVE = "elevenlabs_scribe_v3_live"
     FAL = "fal"
     GLADIA = "gladia"
+    GLADIA_SOLARIA_3 = "gladia_solaria_3"
     GOOGLE = "google"
     GOOGLE_GEMINI_3_5_TRANSCRIBE_LIVE = "google_gemini_3_5_transcribe_live"
     GOOGLE_GEMINI_TRANSCRIBE_LIVE_1 = "google_gemini_transcribe_live_1"

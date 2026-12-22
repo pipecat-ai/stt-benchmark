@@ -34,6 +34,7 @@ Benchmark results on 1000 samples from the `pipecat-ai/smart-turn-data-v3.1-trai
 | Azure | N/A | 100.0% | 83.0% | 1.05% | 1.03% | 945ms | 1134ms | 1650ms |
 | Cartesia | ink-2 | 99.9% | 88.1% | 0.74% | 0.72% | 264ms | 285ms | 298ms |
 | Deepgram | nova-3-general | 100.0% | 83.3% | 1.10% | 1.03% | 271ms | 349ms | 372ms |
+| ElevenLabs | scribe_v3_live | 99.9% | 89.4% | 0.77% | 0.74% | 280ms | 302ms | 315ms |
 | ElevenLabs | scribe_v2_realtime | 99.9% | 86.2% | 1.20% | 1.31% | 275ms | 292ms | 307ms |
 | Google | Gemini Transcribe Live 1 | 99.8% | 93.6% | 0.51% | 0.35% | 425ms | 506ms | 562ms |
 | Google | gemini-3.5-transcribe-live | 99.9% | 84.6% | 1.26% | 1.28% | 461ms | 533ms | 593ms |

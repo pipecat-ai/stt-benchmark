@@ -78,8 +78,8 @@ uv run stt-benchmark run [OPTIONS]
 
 ```
 assemblyai, aws, azure, cartesia, deepgram, elevenlabs, fal,
-gladia, google, gradium, groq, mistral, nvidia, openai, rime,
-sagemaker, sarvam, smallest, soniox, speechmatics, whisper, zoom
+gladia, google, gradium, groq, mistral, nvidia, openai, pyai,
+rime, sagemaker, sarvam, smallest, soniox, speechmatics, whisper, zoom
 ```
 
 ### Examples

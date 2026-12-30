@@ -37,6 +37,7 @@ dependencies = [
     "google-genai>=2.9.0",
     # Interactive review (keyboard input)
     "readchar>=4.0.0",
+    "pipecat-trelis>=0.2.0",
     "adjusttext>=1.3.0",
 ]
 

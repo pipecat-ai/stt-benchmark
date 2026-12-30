@@ -673,6 +673,19 @@ def create_zoom_scribe_en_pro() -> FrameProcessor:
 # The required_env_vars are used to check availability before creating.
 # =============================================================================
 
+def create_trelis() -> FrameProcessor:
+    """Trelis Streaming Transcription 2 (manual VAD finalize via Pipecat pipeline)."""
+    from pipecat_trelis import TrelisSTTService
+
+    return TrelisSTTService(
+        api_key=_get_env("TRELIS_API_KEY"),
+        model="streaming-transcription-2",
+        language=Language.EN,
+        turn_detection="manual",
+        include_fillers=True,
+    )
+
+
 STT_SERVICES: dict[str, ServiceDefinition] = {
     "assemblyai": ServiceDefinition(
         factory=create_assemblyai,
@@ -913,6 +926,12 @@ STT_SERVICES: dict[str, ServiceDefinition] = {
         vendor="Speechmatics",
         model_label="linden-1",
         required_env_vars=["SPEECHMATICS_API_KEY"],
+    ),
+    "trelis": ServiceDefinition(
+        factory=create_trelis,
+        vendor="Trelis",
+        model_label="streaming-transcription-2",
+        required_env_vars=["TRELIS_API_KEY"],
     ),
     "whisper": ServiceDefinition(
         factory=create_whisper,

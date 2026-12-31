@@ -263,6 +263,10 @@ About half of all transcriptions never reach the judge:
 
 Because of the second rule, `--force-recalculate` on one service still picks up scores the judge gave other services for identical transcriptions. Results scored without the judge have no reasoning trace of their own.
 
+If a rerun changes a transcript, the benchmark discards that result's WER and trace. Editing or re-importing a changed reference discards them for every service and model on that sample. Reruns that only change latency keep their scores.
+
+The evaluator checks the reference and transcript again when saving each trace or score. If either text differs, it skips that write. Run `stt-benchmark wer` again for any samples still awaiting a score. If you store several model overrides for a service, use `--model` to select the one you want to score.
+
 ## Supported Services
 
 Each service key is one (vendor, model) pair — a vendor with multiple models has multiple keys (e.g. `cartesia` / `cartesia_ink2`, `assemblyai` / `assemblyai_universal_3_6_pro`). The full list is defined in [`src/stt_benchmark/services.py`](src/stt_benchmark/services.py) (`STT_SERVICES`). To add a model, see [docs/adding-models.md](docs/adding-models.md). See `env.example` for required API keys.

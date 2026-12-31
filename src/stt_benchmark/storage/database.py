@@ -139,6 +139,45 @@ class Database:
             CREATE INDEX IF NOT EXISTS idx_results_sample ON results(sample_id);
             CREATE INDEX IF NOT EXISTS idx_wer_service ON wer_metrics(service_name);
             CREATE INDEX IF NOT EXISTS idx_traces_service ON semantic_wer_traces(service_name);
+
+            -- Scores are reused across services by joining them to the current
+            -- transcription. Invalidate them in the same statement that changes
+            -- either text. INSERT OR REPLACE needs a BEFORE INSERT trigger to
+            -- see the old value. TEMP keeps these rules local to this connection.
+            CREATE TEMP TRIGGER IF NOT EXISTS invalidate_transcript_wer
+            BEFORE INSERT ON main.results
+            WHEN EXISTS (
+                SELECT 1 FROM results
+                WHERE sample_id = NEW.sample_id AND service_name = NEW.service_name
+                  AND model_name = NEW.model_name AND transcription IS NOT NEW.transcription
+            )
+            BEGIN
+                DELETE FROM wer_metrics
+                WHERE sample_id = NEW.sample_id AND service_name = NEW.service_name
+                  AND model_name = NEW.model_name;
+                DELETE FROM semantic_wer_traces
+                WHERE sample_id = NEW.sample_id AND service_name = NEW.service_name
+                  AND model_name = NEW.model_name;
+            END;
+
+            -- The reference is shared by all services and models for a sample.
+            CREATE TEMP TRIGGER IF NOT EXISTS invalidate_imported_reference_wer
+            BEFORE INSERT ON main.ground_truth
+            WHEN EXISTS (
+                SELECT 1 FROM ground_truth WHERE sample_id = NEW.sample_id AND text IS NOT NEW.text
+            )
+            BEGIN
+                DELETE FROM wer_metrics WHERE sample_id = NEW.sample_id;
+                DELETE FROM semantic_wer_traces WHERE sample_id = NEW.sample_id;
+            END;
+
+            CREATE TEMP TRIGGER IF NOT EXISTS invalidate_edited_reference_wer
+            AFTER UPDATE OF text ON main.ground_truth
+            WHEN OLD.text IS NOT NEW.text
+            BEGIN
+                DELETE FROM wer_metrics WHERE sample_id = NEW.sample_id;
+                DELETE FROM semantic_wer_traces WHERE sample_id = NEW.sample_id;
+            END;
             """
         )
         await self._conn.commit()

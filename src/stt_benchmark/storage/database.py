@@ -610,27 +610,51 @@ class Database:
 
     # ========== WER Metrics Operations ==========
 
-    async def insert_wer_metrics(self, metrics: WERMetrics) -> None:
-        """Insert semantic WER metrics."""
-        # Use empty string instead of NULL for model_name to ensure UNIQUE constraint works
-        model_name = metrics.model_name or ""
-        # Serialize errors to JSON if present
+    async def _store_wer(
+        self,
+        sql: str,
+        record: WERMetrics | SemanticWERTrace,
+        fields: tuple,
+        inputs: tuple[str, str] | None,
+    ) -> bool:
+        """Check the (reference, transcription) and write in one SQLite statement.
+
+        An edit may occur during a judge call or between storing its trace and score.
+        A separate read before the insert would leave another window for an edit.
+        """
+        key = (record.sample_id, record.service_name.value, record.model_name or "")
+        params = key + fields
+        if inputs is not None:
+            sql += """
+                WHERE EXISTS (
+                    SELECT 1 FROM results r JOIN ground_truth gt USING (sample_id)
+                    WHERE r.sample_id = ? AND r.service_name = ? AND COALESCE(r.model_name, '') = ?
+                      AND gt.text = ? AND r.transcription = ?
+                )
+            """
+            params += key + inputs
+        cursor = await self._conn.execute(sql, params)
+        await self._conn.commit()
+        return cursor.rowcount == 1
+
+    async def insert_wer_metrics(
+        self, metrics: WERMetrics, *, inputs: tuple[str, str] | None = None
+    ) -> bool:
+        """Store the score, returning False if the supplied inputs have changed."""
         errors_json = None
         if metrics.errors:
             errors_json = json.dumps([e.model_dump() for e in metrics.errors])
 
-        await self._conn.execute(
+        return await self._store_wer(
             """
             INSERT OR REPLACE INTO wer_metrics
             (sample_id, service_name, model_name, wer, substitutions,
              deletions, insertions, reference_words, errors,
              normalized_reference, normalized_hypothesis, judge, timestamp)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             """,
+            metrics,
             (
-                metrics.sample_id,
-                metrics.service_name.value,
-                model_name,
                 metrics.wer,
                 metrics.substitutions,
                 metrics.deletions,
@@ -642,8 +666,8 @@ class Database:
                 metrics.judge,
                 metrics.timestamp.isoformat(),
             ),
+            inputs,
         )
-        await self._conn.commit()
 
     async def get_wer_metrics_for_service(
         self, service_name: ServiceName, model_name: str | None = None
@@ -663,17 +687,18 @@ class Database:
         return [self._row_to_wer_metrics(row) for row in rows]
 
     async def get_judged_transcriptions(self, judge: str) -> list[tuple[str, WERMetrics]]:
-        """Get every transcription a judge has scored, with the score it gave.
+        """Pairs of (transcription, WERMetrics), oldest first."""
+        return [(text, score) for _, text, score in await self.get_judged_pairs(judge)]
 
-        Returns:
-            Pairs of (transcription, WERMetrics), oldest first.
-        """
+    async def get_judged_pairs(self, judge: str) -> list[tuple[str | None, str, WERMetrics]]:
+        """Read each prior score with both source texts in the same snapshot."""
         cursor = await self._conn.execute(
             """
-            SELECT w.*, r.transcription FROM wer_metrics w
+            SELECT w.*, r.transcription, gt.text AS reference FROM wer_metrics w
             INNER JOIN results r ON r.sample_id = w.sample_id
                 AND r.service_name = w.service_name
                 AND COALESCE(r.model_name, '') = COALESCE(w.model_name, '')
+            LEFT JOIN ground_truth gt ON gt.sample_id = w.sample_id
             WHERE w.judge = ? AND r.transcription IS NOT NULL
             ORDER BY w.timestamp
             """,
@@ -681,7 +706,7 @@ class Database:
         )
         known = {s.value for s in ServiceName}
         return [
-            (row["transcription"], self._row_to_wer_metrics(row))
+            (row["reference"], row["transcription"], self._row_to_wer_metrics(row))
             for row in await cursor.fetchall()
             # A database can hold results for services since removed.
             if row["service_name"] in known
@@ -799,26 +824,25 @@ class Database:
 
     # ========== Semantic WER Trace Operations ==========
 
-    async def insert_semantic_wer_trace(self, trace: SemanticWERTrace) -> None:
-        """Insert a semantic WER reasoning trace."""
-        model_name = trace.model_name or ""
+    async def insert_semantic_wer_trace(
+        self, trace: SemanticWERTrace, *, inputs: tuple[str, str] | None = None
+    ) -> bool:
+        """Store the trace, returning False if the supplied inputs have changed."""
         errors_json = None
         if trace.errors:
             errors_json = json.dumps([e.model_dump() for e in trace.errors])
 
-        await self._conn.execute(
+        return await self._store_wer(
             """
             INSERT OR REPLACE INTO semantic_wer_traces
             (sample_id, service_name, model_name, session_id, conversation_trace,
              tool_calls, normalized_reference, normalized_hypothesis, wer,
              substitutions, deletions, insertions, reference_words, errors,
              duration_ms, num_turns, model_used, timestamp)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             """,
+            trace,
             (
-                trace.sample_id,
-                trace.service_name.value,
-                model_name,
                 trace.session_id,
                 json.dumps(trace.conversation_trace),
                 json.dumps(trace.tool_calls),
@@ -835,8 +859,8 @@ class Database:
                 trace.model_used,
                 trace.timestamp.isoformat(),
             ),
+            inputs,
         )
-        await self._conn.commit()
 
     async def get_semantic_wer_trace(
         self, sample_id: str, service_name: ServiceName, model_name: str | None = None

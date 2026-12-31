@@ -2,6 +2,7 @@
 
 import pytest
 
+from stt_benchmark.evaluation.semantic_wer import SemanticWEREvaluator
 from stt_benchmark.models import (
     AudioSample,
     BenchmarkResult,
@@ -100,3 +101,96 @@ async def test_unchanged_texts_keep_the_judgment(db):
     await db.insert_ground_truth(GroundTruth(sample_id="a", text="room two", verified_by="human"))
     assert await db.get_samples_without_wer(ServiceName.DEEPGRAM) == []
     assert await db.get_semantic_wer_trace("a", ServiceName.DEEPGRAM) is not None
+
+
+class _LocalEvaluator(SemanticWEREvaluator):
+    judge = "test"
+
+    def __init__(self, db_path):
+        self.db = Database(db_path)
+
+    async def evaluate_repeated(self, reference, hypothesis, filename):
+        score = self._calculate_wer(int(reference != hypothesis), 0, 0, 2)
+        trace = SemanticWERTrace(
+            sample_id=filename,
+            service_name=ServiceName.AZURE,
+            session_id="test",
+            conversation_trace=[],
+            tool_calls=[],
+            model_used="test",
+            **score,
+        )
+        return score, trace
+
+
+async def test_unfiltered_score_follows_the_result_model(db):
+    result = BenchmarkResult(
+        sample_id="a",
+        service_name=ServiceName.AZURE,
+        model_name="beta",
+        transcription="room two",
+        audio_duration_seconds=1,
+    )
+    await db.insert_result(result)
+    evaluator = _LocalEvaluator(db.db_path)
+    try:
+        (score,) = await evaluator.evaluate_service(ServiceName.AZURE)
+    finally:
+        await evaluator.close()
+    assert score.model_name == "beta"
+    assert await db.get_semantic_wer_trace("a", ServiceName.AZURE, "beta") is not None
+    await db.insert_result(result.model_copy(update={"transcription": "room three"}))
+    assert await db.get_wer_metrics_for_service(ServiceName.AZURE) == []
+    assert await db.get_semantic_wer_trace("a", ServiceName.AZURE, "beta") is None
+
+
+@pytest.mark.parametrize("change", ["reference", "transcript", "latency"])
+async def test_edit_while_judging(db, change):
+    result = BenchmarkResult(
+        sample_id="a",
+        service_name=ServiceName.AZURE,
+        transcription="room two",
+        audio_duration_seconds=1,
+    )
+    await db.insert_result(result)
+
+    class DelayedJudge(_LocalEvaluator):
+        async def evaluate_repeated(self, reference, hypothesis, filename):
+            pair = await super().evaluate_repeated(reference, hypothesis, filename)
+            # A second connection edits the sample before the judge returns.
+            if change == "reference":
+                await db.update_ground_truth_text("a", "room three")
+            elif change == "transcript":
+                await db.insert_result(result.model_copy(update={"transcription": "room three"}))
+            else:
+                await db.insert_result(result.model_copy(update={"ttfb_seconds": 0.25}))
+            return pair
+
+    evaluator = DelayedJudge(db.db_path)
+    try:
+        returned = await evaluator.evaluate_service(ServiceName.AZURE)
+    finally:
+        await evaluator.close()
+    kept = change == "latency"
+    assert bool(returned) == kept
+    assert bool(await db.get_wer_metrics_for_service(ServiceName.AZURE)) == kept
+    assert bool(await db.get_semantic_wer_trace("a", ServiceName.AZURE)) == kept
+
+
+async def test_reuse_requires_the_same_reference(db, monkeypatch):
+    result = await _scored(db)
+    await db.insert_result(result.model_copy(update={"service_name": ServiceName.AZURE}))
+    evaluator = _LocalEvaluator(db.db_path)
+    fetch = evaluator.db.get_result_with_ground_truth
+
+    async def correct_before_read(*args):
+        # The earlier service's score has already been loaded into memory.
+        await db.update_ground_truth_text("a", "room three")
+        return await fetch(*args)
+
+    monkeypatch.setattr(evaluator.db, "get_result_with_ground_truth", correct_before_read)
+    try:
+        (score,) = await evaluator.evaluate_service(ServiceName.AZURE)
+    finally:
+        await evaluator.close()
+    assert score.wer == 0.5

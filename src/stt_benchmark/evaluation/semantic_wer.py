@@ -1041,9 +1041,11 @@ class SemanticWEREvaluator:
         # The same words for the same sample get the same score, whichever
         # service produced them, so each is judged once. Only this judge's
         # scores are reused: another judge's aren't comparable.
-        judged: dict[tuple[str, str], WERMetrics] = {}
-        for transcription, earlier in await self.db.get_judged_transcriptions(self.judge):
-            judged.setdefault((earlier.sample_id, comparison_text(transcription)), earlier)
+        judged: dict[tuple[str, str, str], WERMetrics] = {}
+        for reference, transcription, earlier in await self.db.get_judged_pairs(self.judge):
+            if reference is not None:
+                key = (earlier.sample_id, reference, comparison_text(transcription))
+                judged.setdefault(key, earlier)
 
         results: list[WERMetrics] = []
         completed = 0
@@ -1065,16 +1067,19 @@ class SemanticWEREvaluator:
                 logger.warning(f"No ground truth for sample {sample.sample_id}")
                 return
 
-            earlier = judged.get((sample.sample_id, comparison_text(result.transcription)))
+            inputs = (gt.text, result.transcription)
+            earlier = judged.get((sample.sample_id, gt.text, comparison_text(result.transcription)))
             if earlier is not None:
                 metrics = earlier.model_copy(
                     update={
                         "service_name": service_name,
-                        "model_name": model_name,
+                        "model_name": result.model_name or None,
                         "timestamp": datetime.now(UTC),
                     }
                 )
-                await self.db.insert_wer_metrics(metrics)
+                if not await self.db.insert_wer_metrics(metrics, inputs=inputs):
+                    logger.warning(f"Inputs changed for {sample.sample_id}, skipping stale score")
+                    return
                 results.append(metrics)
                 completed += 1
                 reused += 1
@@ -1096,16 +1101,18 @@ class SemanticWEREvaluator:
             # Update trace with sample info
             trace.sample_id = sample.sample_id
             trace.service_name = service_name
-            trace.model_name = model_name
+            trace.model_name = result.model_name or None
 
             # Store the trace
-            await self.db.insert_semantic_wer_trace(trace)
+            if not await self.db.insert_semantic_wer_trace(trace, inputs=inputs):
+                logger.warning(f"Inputs changed for {sample.sample_id}, skipping stale trace")
+                return
 
             # Create metrics
             metrics = WERMetrics(
                 sample_id=sample.sample_id,
                 service_name=service_name,
-                model_name=model_name,
+                model_name=trace.model_name,
                 wer=eval_result["wer"],
                 substitutions=eval_result["substitutions"],
                 deletions=eval_result["deletions"],
@@ -1119,7 +1126,9 @@ class SemanticWEREvaluator:
             )
 
             # Store metrics
-            await self.db.insert_wer_metrics(metrics)
+            if not await self.db.insert_wer_metrics(metrics, inputs=inputs):
+                logger.warning(f"Inputs changed for {sample.sample_id}, skipping stale score")
+                return
             results.append(metrics)
 
             completed += 1

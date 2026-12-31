@@ -263,7 +263,9 @@ About half of all transcriptions never reach the judge:
 
 Because of the second rule, `--force-recalculate` on one service still picks up scores the judge gave other services for identical transcriptions. Results scored without the judge have no reasoning trace of their own.
 
-If a rerun changes a transcript, the benchmark discards that result's WER and trace. Editing or re-importing a changed reference discards them for every service and model on that sample. Run `stt-benchmark wer` again to score the affected transcriptions. Reruns that only change latency keep their scores.
+If a rerun changes a transcript, the benchmark discards that result's WER and trace. Editing or re-importing a changed reference discards them for every service and model on that sample. Reruns that only change latency keep their scores.
+
+The evaluator checks the reference and transcript again when saving each trace or score. If either text differs, it skips that write. Run `stt-benchmark wer` again for any samples still awaiting a score. If you store several model overrides for a service, use `--model` to select the one you want to score.
 
 ## Supported Services
 

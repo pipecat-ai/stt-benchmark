@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
@@ -3574,6 +3574,20 @@ wheels = [
 ]
 
 [[package]]
+name = "pipecat-trelis"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+    { name = "pipecat-ai" },
+    { name = "websockets" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d8/9a/4f1192b8f29b5bfd2ed314d6ad0ea2bf646d3c1f9b80a9aeb725e694b41b/pipecat_trelis-0.2.0.tar.gz", hash = "sha256:12877bfdccdf0e0abe0ed52b8c07f2b1af4d92e6bf6de589b30d10c3575848fe", size = 185962, upload-time = "2026-12-21T18:57:35.981Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/15/38/6b6653089f6818236f6678c8f92b1135b3ef884abdfc938dedb48b94c6b7/pipecat_trelis-0.2.0-py3-none-any.whl", hash = "sha256:040aa9f14dab16bbdc9044ff348583f10f203028add8c4d9261db90fe02984e8", size = 18770, upload-time = "2026-12-21T18:57:34.839Z" },
+]
+
+[[package]]
 name = "platformdirs"
 version = "4.11.3"
 source = { registry = "https://pypi.org/simple" }
@@ -4843,6 +4857,7 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pipecat-ai", extra = ["aws", "azure", "google", "groq", "mistral", "nvidia", "openai", "rime", "runner", "sagemaker", "sarvam", "speechmatics", "websocket", "whisper", "zoom-ai"] },
+    { name = "pipecat-trelis" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "pyyaml" },
@@ -4878,6 +4893,7 @@ requires-dist = [
     { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.8.0" },
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "pipecat-ai", extras = ["assemblyai", "aws", "azure", "cartesia", "deepgram", "elevenlabs", "fal", "gladia", "google", "gradium", "groq", "meta", "mistral", "nvidia", "openai", "rime", "runner", "sagemaker", "sarvam", "smallest", "soniox", "speechmatics", "websocket", "whisper", "silero", "soundfile", "xai", "zoom-ai"], specifier = ">=1.19.0,<2" },
+    { name = "pipecat-trelis", specifier = ">=0.2.0" },
     { name = "pydantic", specifier = ">=2.0.0" },
     { name = "pydantic-settings", specifier = ">=2.0.0" },
     { name = "pyyaml", specifier = ">=6.0" },

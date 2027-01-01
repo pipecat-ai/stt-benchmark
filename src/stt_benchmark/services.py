@@ -674,12 +674,12 @@ def create_zoom_scribe_en_pro() -> FrameProcessor:
 # =============================================================================
 
 def create_trelis() -> FrameProcessor:
-    """Trelis Streaming Transcription 2 (manual VAD finalize via Pipecat pipeline)."""
+    """Trelis Streaming Transcription 2.5 (manual VAD finalize via Pipecat pipeline)."""
     from pipecat_trelis import TrelisSTTService
 
     return TrelisSTTService(
         api_key=_get_env("TRELIS_API_KEY"),
-        model="streaming-transcription-2",
+        model="streaming-transcription",
         language=Language.EN,
         turn_detection="manual",
         include_fillers=True,
@@ -930,7 +930,7 @@ STT_SERVICES: dict[str, ServiceDefinition] = {
     "trelis": ServiceDefinition(
         factory=create_trelis,
         vendor="Trelis",
-        model_label="streaming-transcription-2",
+        model_label="streaming-transcription-2.5",
         required_env_vars=["TRELIS_API_KEY"],
     ),
     "whisper": ServiceDefinition(
